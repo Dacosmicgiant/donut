@@ -10,7 +10,7 @@ function Landing({ onLogin, onRegister }) {
         {/* Hero Section */}
         <div className="landing-hero">
           <div className="landing-logo">
-            <DonutIcon size={80} />
+            <DonutIcon size={64} />
           </div>
           <h1 className="landing-title">Donut</h1>
           <p className="landing-tagline">
@@ -33,10 +33,10 @@ function Landing({ onLogin, onRegister }) {
         </div>
 
         {/* Features */}
-        <div className="landing-features">
+                  <div className="landing-features">
           <div className="landing-feature">
             <div className="landing-feature-icon">
-              <CheckCircle size={24} />
+              <CheckCircle size={19} />
             </div>
             <h3>Track Habits</h3>
             <p>Monitor what you do instead of bad habits</p>
@@ -44,7 +44,7 @@ function Landing({ onLogin, onRegister }) {
 
           <div className="landing-feature">
             <div className="landing-feature-icon">
-              <Calendar size={24} />
+              <Calendar size={19} />
             </div>
             <h3>Build Streaks</h3>
             <p>Visualize your progress day by day</p>
@@ -52,7 +52,7 @@ function Landing({ onLogin, onRegister }) {
 
           <div className="landing-feature">
             <div className="landing-feature-icon">
-              <BarChart3 size={24} />
+              <BarChart3 size={19} />
             </div>
             <h3>Get Insights</h3>
             <p>Understand your patterns with analytics</p>
