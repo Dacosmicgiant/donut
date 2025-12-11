@@ -2,6 +2,7 @@
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { LogIn } from 'lucide-react';
+import DonutIcon from '../components/DonutIcon';
 
 function Login({ onSwitchToRegister }) {
   const [email, setEmail] = useState('');
@@ -24,7 +25,10 @@ function Login({ onSwitchToRegister }) {
     <div className="auth-page">
       <div className="auth-container">
         <div className="auth-header">
-          <h1>HabitShift</h1>
+          <div className="auth-logo">
+            <DonutIcon size={64} />
+          </div>
+          <h1>Donut</h1>
           <p>Welcome back! Log in to continue your journey</p>
         </div>
 

@@ -164,23 +164,23 @@ function MainApp() {
       )}
 
       <header className="header">
-        <div className="header-left">
-          <div className="header-brand">
-            <DonutIcon size={40} />
-            <div>
-              <h1 className="app-title">HabitShift</h1>
-              <p className="app-subtitle">Transform habits, track progress</p>
-            </div>
+      <div className="header-left">
+        <div className="header-brand">
+          <DonutIcon size={40} />
+          <div>
+            <h1 className="app-title">Donut</h1>
+            <p className="app-subtitle">Transform habits, track progress</p>
           </div>
         </div>
-        <div className="header-right">
-          <span className="user-greeting">Hi, {user.name}!</span>
-          <button onClick={logout} className="logout-btn">
-            <LogOut size={18} />
-            <span className="logout-text">Logout</span>
-          </button>
-        </div>
-      </header>
+      </div>
+      <div className="header-right">
+        <span className="user-greeting">Hi, {user.name}!</span>
+        <button onClick={logout} className="logout-btn">
+          <LogOut size={18} />
+          <span className="logout-text">Logout</span>
+        </button>
+      </div>
+    </header>
 
       <nav className="navigation">
         <button 

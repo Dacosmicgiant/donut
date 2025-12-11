@@ -2,6 +2,7 @@
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { UserPlus } from 'lucide-react';
+import DonutIcon from '../components/DonutIcon';
 
 function Register({ onSwitchToLogin }) {
   const [name, setName] = useState('');
@@ -36,7 +37,10 @@ function Register({ onSwitchToLogin }) {
     <div className="auth-page">
       <div className="auth-container">
         <div className="auth-header">
-          <h1>HabitShift</h1>
+          <div className="auth-logo">
+            <DonutIcon size={64} />
+          </div>
+          <h1>Donut</h1>
           <p>Create your account and start transforming habits</p>
         </div>
 
