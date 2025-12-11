@@ -1,4 +1,4 @@
-// frontend/src/App.jsx
+// frontend/src/App.jsx - Updated for production
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext, AuthProvider } from './context/AuthContext';
@@ -15,7 +15,8 @@ import { LogOut, BarChart3, CalendarDays, List, Home } from 'lucide-react';
 import DonutIcon from './components/DonutIcon';
 import './App.css';
 
-const API_URL = 'http://localhost:5000/api';
+// Use environment variable for API URL
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 function MainApp() {
   const { user, loading, logout } = useContext(AuthContext);
@@ -33,6 +34,7 @@ function MainApp() {
   });
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedDateEntries, setSelectedDateEntries] = useState([]);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     if (user) {
@@ -46,8 +48,10 @@ function MainApp() {
     try {
       const response = await axios.get(`${API_URL}/habits`);
       setHabits(response.data);
+      setError(null);
     } catch (error) {
       console.error('Error loading habits:', error);
+      setError('Failed to load habits. Please try again.');
     }
   };
 
@@ -60,8 +64,10 @@ function MainApp() {
         totalPages: response.data.totalPages,
         totalEntries: response.data.totalEntries
       });
+      setError(null);
     } catch (error) {
       console.error('Error loading entries:', error);
+      setError('Failed to load entries. Please try again.');
     }
   };
 
@@ -69,8 +75,10 @@ function MainApp() {
     try {
       const response = await axios.get(`${API_URL}/entries?limit=1000`);
       setAllEntries(response.data.entries);
+      setError(null);
     } catch (error) {
       console.error('Error loading all entries:', error);
+      // Don't show error for stats, just log it
     }
   };
 
@@ -78,8 +86,10 @@ function MainApp() {
     try {
       const response = await axios.post(`${API_URL}/habits`, habitData);
       setHabits([response.data, ...habits]);
+      setError(null);
     } catch (error) {
       console.error('Error adding habit:', error);
+      setError('Failed to add habit. Please try again.');
     }
   };
 
@@ -91,17 +101,25 @@ function MainApp() {
       loadHabits();
       loadEntries(1);
       loadAllEntriesForStats();
+      setError(null);
     } catch (error) {
       console.error('Error adding entry:', error);
+      setError('Failed to add entry. Please try again.');
     }
   };
 
   const deleteHabit = async (id) => {
+    if (!window.confirm('Are you sure you want to archive this habit?')) {
+      return;
+    }
+    
     try {
       await axios.delete(`${API_URL}/habits/${id}`);
       loadHabits();
+      setError(null);
     } catch (error) {
       console.error('Error deleting habit:', error);
+      setError('Failed to delete habit. Please try again.');
     }
   };
 
@@ -137,24 +155,32 @@ function MainApp() {
 
   return (
     <div className="app">
-  <header className="header">
-  <div className="header-left">
-    <div className="header-brand">
-      <DonutIcon size={40} />
-      <div>
-        <h1 className="app-title">HabitShift</h1>
-        <p className="app-subtitle">Transform habits, track progress</p>
-      </div>
-    </div>
-  </div>
-  <div className="header-right">
-    <span className="user-greeting">Hi, {user.name}!</span>
-    <button onClick={logout} className="logout-btn">
-      <LogOut size={18} />
-      <span className="logout-text">Logout</span>
-    </button>
-  </div>
-</header>
+      {/* Error Banner */}
+      {error && (
+        <div className="error-banner" onClick={() => setError(null)}>
+          <span>{error}</span>
+          <button>×</button>
+        </div>
+      )}
+
+      <header className="header">
+        <div className="header-left">
+          <div className="header-brand">
+            <DonutIcon size={40} />
+            <div>
+              <h1 className="app-title">HabitShift</h1>
+              <p className="app-subtitle">Transform habits, track progress</p>
+            </div>
+          </div>
+        </div>
+        <div className="header-right">
+          <span className="user-greeting">Hi, {user.name}!</span>
+          <button onClick={logout} className="logout-btn">
+            <LogOut size={18} />
+            <span className="logout-text">Logout</span>
+          </button>
+        </div>
+      </header>
 
       <nav className="navigation">
         <button 
