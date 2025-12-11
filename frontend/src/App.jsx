@@ -12,6 +12,7 @@ import Calendar from './components/Calendar';
 import Analytics from './components/Analytics';
 import DateEntriesModal from './components/DateEntriesModal';
 import { LogOut, BarChart3, CalendarDays, List, Home } from 'lucide-react';
+import DonutIcon from './components/DonutIcon';
 import './App.css';
 
 const API_URL = 'http://localhost:5000/api';
@@ -137,18 +138,23 @@ function MainApp() {
   return (
     <div className="app">
   <header className="header">
-    <div className="header-left">
-      <h1 className="app-title">Donut</h1>
-      <p className="app-subtitle">Transform habits, track progress</p>
+  <div className="header-left">
+    <div className="header-brand">
+      <DonutIcon size={40} />
+      <div>
+        <h1 className="app-title">HabitShift</h1>
+        <p className="app-subtitle">Transform habits, track progress</p>
+      </div>
     </div>
-    <div className="header-right">
-      <span className="user-greeting">Hi, {user.name}!</span>
-      <button onClick={logout} className="logout-btn">
-        <LogOut size={18} />
-        <span className="logout-text">Logout</span>
-      </button>
-    </div>
-  </header>
+  </div>
+  <div className="header-right">
+    <span className="user-greeting">Hi, {user.name}!</span>
+    <button onClick={logout} className="logout-btn">
+      <LogOut size={18} />
+      <span className="logout-text">Logout</span>
+    </button>
+  </div>
+</header>
 
       <nav className="navigation">
         <button 

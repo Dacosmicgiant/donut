@@ -29,7 +29,7 @@ function DateEntriesModal({ date, entries, onClose }) {
             <p className="modal-subtitle">{entries.length} {entries.length === 1 ? 'entry' : 'entries'}</p>
           </div>
           <button onClick={onClose} className="modal-close-btn">
-            <X size={24} color="#6b7280" />
+            <X size={24} />
           </button>
         </div>
 
@@ -41,9 +41,9 @@ function DateEntriesModal({ date, entries, onClose }) {
             >
               <div className="modal-entry-header">
                 {entry.entryType === 'did_habit' ? (
-                  <XCircle size={20} color="#f87171" />
+                  <XCircle size={20} color="#e53935" />
                 ) : (
-                  <CheckCircle size={20} color="#4ade80" />
+                  <CheckCircle size={20} color="#8d6e63" />
                 )}
                 <div className="modal-entry-info">
                   <h4 className="modal-entry-title">

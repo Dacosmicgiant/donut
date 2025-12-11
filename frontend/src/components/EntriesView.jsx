@@ -63,9 +63,9 @@ function EntriesView({ entries, allEntries, pagination, onPageChange }) {
             <div className="entry-header">
               <div className="entry-icon">
                 {entry.entryType === 'did_habit' ? (
-                  <XCircle size={22} color="#f87171" />
+                  <XCircle size={22} color="#e53935" />
                 ) : (
-                  <CheckCircle size={22} color="#4ade80" />
+                  <CheckCircle size={22} color="#8d6e63" />
                 )}
               </div>
               <div className="entry-info">

@@ -1,6 +1,4 @@
-// frontend/src/pages/Register.js
-// Registration page
-
+// frontend/src/pages/Register.jsx
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { UserPlus } from 'lucide-react';
@@ -17,13 +15,11 @@ function Register({ onSwitchToLogin }) {
     e.preventDefault();
     setError('');
 
-    // Check if passwords match
     if (password !== confirmPassword) {
       setError('Passwords do not match');
       return;
     }
 
-    // Check password length
     if (password.length < 6) {
       setError('Password must be at least 6 characters');
       return;
@@ -40,7 +36,7 @@ function Register({ onSwitchToLogin }) {
     <div className="auth-page">
       <div className="auth-container">
         <div className="auth-header">
-          <h1>Donut</h1>
+          <h1>HabitShift</h1>
           <p>Create your account and start transforming habits</p>
         </div>
 
@@ -48,7 +44,7 @@ function Register({ onSwitchToLogin }) {
           {error && <div className="error-message">{error}</div>}
 
           <div className="form-group">
-            <label>Name</label>
+            <label className="form-label">Name</label>
             <input
               type="text"
               placeholder="Your name"
@@ -60,7 +56,7 @@ function Register({ onSwitchToLogin }) {
           </div>
 
           <div className="form-group">
-            <label>Email</label>
+            <label className="form-label">Email</label>
             <input
               type="email"
               placeholder="your@email.com"
@@ -72,7 +68,7 @@ function Register({ onSwitchToLogin }) {
           </div>
 
           <div className="form-group">
-            <label>Password</label>
+            <label className="form-label">Password</label>
             <input
               type="password"
               placeholder="••••••••"
@@ -84,7 +80,7 @@ function Register({ onSwitchToLogin }) {
           </div>
 
           <div className="form-group">
-            <label>Confirm Password</label>
+            <label className="form-label">Confirm Password</label>
             <input
               type="password"
               placeholder="••••••••"
@@ -95,9 +91,9 @@ function Register({ onSwitchToLogin }) {
             />
           </div>
 
-          <button type="submit" className="btn-primary btn-full">
-            <UserPlus size={20} />
-            Create Account
+          <button type="submit" className="btn-auth">
+            <UserPlus size={18} />
+            <span>Create Account</span>
           </button>
         </form>
 

@@ -99,8 +99,8 @@ function Calendar({ entries, onDateSelect }) {
               <span className="calendar-day-number">{date.getDate()}</span>
               {dayEntries.length > 0 && (
                 <div className="calendar-day-indicators">
-                  {hasAlternative && <CheckCircle size={14} color="#4ade80" />}
-                  {hasSlip && <XCircle size={14} color="#f87171" />}
+                  {hasAlternative && <CheckCircle size={14} color="#8d6e63" />}
+                  {hasSlip && <XCircle size={14} color="#e53935" />}
                   {dayEntries.length > 1 && (
                     <span className="calendar-entry-count">+{dayEntries.length - 1}</span>
                   )}

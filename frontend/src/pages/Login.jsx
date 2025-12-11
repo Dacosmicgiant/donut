@@ -1,6 +1,4 @@
-// frontend/src/pages/Login.js
-// Login page
-
+// frontend/src/pages/Login.jsx
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { LogIn } from 'lucide-react';
@@ -26,7 +24,7 @@ function Login({ onSwitchToRegister }) {
     <div className="auth-page">
       <div className="auth-container">
         <div className="auth-header">
-          <h1>Donut</h1>
+          <h1>HabitShift</h1>
           <p>Welcome back! Log in to continue your journey</p>
         </div>
 
@@ -34,7 +32,7 @@ function Login({ onSwitchToRegister }) {
           {error && <div className="error-message">{error}</div>}
 
           <div className="form-group">
-            <label>Email</label>
+            <label className="form-label">Email</label>
             <input
               type="email"
               placeholder="your@email.com"
@@ -46,7 +44,7 @@ function Login({ onSwitchToRegister }) {
           </div>
 
           <div className="form-group">
-            <label>Password</label>
+            <label className="form-label">Password</label>
             <input
               type="password"
               placeholder="••••••••"
@@ -57,9 +55,9 @@ function Login({ onSwitchToRegister }) {
             />
           </div>
 
-          <button type="submit" className="btn-primary btn-full">
-            <LogIn size={20} />
-            Log In
+          <button type="submit" className="btn-auth">
+            <LogIn size={18} />
+            <span>Log In</span>
           </button>
         </form>
 

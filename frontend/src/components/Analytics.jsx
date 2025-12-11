@@ -53,10 +53,10 @@ function Analytics({ habits, entries }) {
     };
   });
 
-  // Pie chart data
+  // Pie chart data - Chocolate theme colors
   const pieData = [
-    { name: 'Alternatives', value: alternatives.length, color: '#4ade80' },
-    { name: 'Slips', value: slips.length, color: '#f87171' }
+    { name: 'Alternatives', value: alternatives.length, color: '#8d6e63' },
+    { name: 'Slips', value: slips.length, color: '#e53935' }
   ];
 
   return (
@@ -66,8 +66,8 @@ function Analytics({ habits, entries }) {
       {/* Key Metrics */}
       <div className="analytics-metrics">
         <div className="analytics-metric-card">
-          <div className="analytics-metric-icon" style={{ background: '#dcfce7' }}>
-            <Target size={24} color="#16a34a" />
+          <div className="analytics-metric-icon" style={{ background: '#d7ccc8' }}>
+            <Target size={24} color="#5d4037" />
           </div>
           <div>
             <div className="analytics-metric-value">{totalEntries}</div>
@@ -76,8 +76,8 @@ function Analytics({ habits, entries }) {
         </div>
 
         <div className="analytics-metric-card">
-          <div className="analytics-metric-icon" style={{ background: '#dbeafe' }}>
-            <TrendingUp size={24} color="#2563eb" />
+          <div className="analytics-metric-icon" style={{ background: '#ffe4c4' }}>
+            <TrendingUp size={24} color="#d2691e" />
           </div>
           <div>
             <div className="analytics-metric-value">{successRate}%</div>
@@ -86,8 +86,8 @@ function Analytics({ habits, entries }) {
         </div>
 
         <div className="analytics-metric-card">
-          <div className="analytics-metric-icon" style={{ background: '#fef3c7' }}>
-            <Award size={24} color="#d97706" />
+          <div className="analytics-metric-icon" style={{ background: '#fff3e0' }}>
+            <Award size={24} color="#e65100" />
           </div>
           <div>
             <div className="analytics-metric-value">{longestStreak}</div>
@@ -96,8 +96,8 @@ function Analytics({ habits, entries }) {
         </div>
 
         <div className="analytics-metric-card">
-          <div className="analytics-metric-icon" style={{ background: '#e0e7ff' }}>
-            <CalendarDays size={24} color="#6366f1" />
+          <div className="analytics-metric-icon" style={{ background: '#ffccbc' }}>
+            <CalendarDays size={24} color="#bf360c" />
           </div>
           <div>
             <div className="analytics-metric-value">{habits.length}</div>
@@ -117,14 +117,14 @@ function Analytics({ habits, entries }) {
             <h3 className="analytics-chart-title">Last 7 Days</h3>
             <ResponsiveContainer width="100%" height={250}>
               <LineChart data={weeklyData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                <XAxis dataKey="date" stroke="#6b7280" style={{ fontSize: '13px' }} />
-                <YAxis stroke="#6b7280" style={{ fontSize: '13px' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#d7ccc8" />
+                <XAxis dataKey="date" stroke="#5d4037" style={{ fontSize: '13px' }} />
+                <YAxis stroke="#5d4037" style={{ fontSize: '13px' }} />
                 <Tooltip 
                   contentStyle={{ 
-                    background: 'white', 
-                    border: '1px solid #e5e7eb',
-                    borderRadius: '8px',
+                    background: '#fff8e1', 
+                    border: '1px solid #d7ccc8',
+                    borderRadius: '4px',
                     fontSize: '13px'
                   }} 
                 />
@@ -132,18 +132,18 @@ function Analytics({ habits, entries }) {
                 <Line 
                   type="monotone" 
                   dataKey="alternatives" 
-                  stroke="#4ade80" 
+                  stroke="#8d6e63" 
                   strokeWidth={2}
                   name="Alternatives"
-                  dot={{ fill: '#4ade80', r: 4 }}
+                  dot={{ fill: '#8d6e63', r: 4 }}
                 />
                 <Line 
                   type="monotone" 
                   dataKey="slips" 
-                  stroke="#f87171" 
+                  stroke="#e53935" 
                   strokeWidth={2}
                   name="Slips"
-                  dot={{ fill: '#f87171', r: 4 }}
+                  dot={{ fill: '#e53935', r: 4 }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -155,20 +155,20 @@ function Analytics({ habits, entries }) {
               <h3 className="analytics-chart-title">Performance by Habit</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={habitBreakdown}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis dataKey="name" stroke="#6b7280" style={{ fontSize: '12px' }} />
-                  <YAxis stroke="#6b7280" style={{ fontSize: '13px' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#d7ccc8" />
+                  <XAxis dataKey="name" stroke="#5d4037" style={{ fontSize: '12px' }} />
+                  <YAxis stroke="#5d4037" style={{ fontSize: '13px' }} />
                   <Tooltip 
                     contentStyle={{ 
-                      background: 'white', 
-                      border: '1px solid #e5e7eb',
-                      borderRadius: '8px',
+                      background: '#fff8e1', 
+                      border: '1px solid #d7ccc8',
+                      borderRadius: '4px',
                       fontSize: '13px'
                     }} 
                   />
                   <Legend wrapperStyle={{ fontSize: '13px' }} />
-                  <Bar dataKey="alternatives" fill="#4ade80" name="Alternatives" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="slips" fill="#f87171" name="Slips" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="alternatives" fill="#8d6e63" name="Alternatives" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="slips" fill="#e53935" name="Slips" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -197,9 +197,9 @@ function Analytics({ habits, entries }) {
                 </Pie>
                 <Tooltip 
                   contentStyle={{ 
-                    background: 'white', 
-                    border: '1px solid #e5e7eb',
-                    borderRadius: '8px',
+                    background: '#fff8e1', 
+                    border: '1px solid #d7ccc8',
+                    borderRadius: '4px',
                     fontSize: '13px'
                   }} 
                 />
