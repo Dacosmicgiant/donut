@@ -1,8 +1,6 @@
-// frontend/src/components/EntriesView.js
-// Shows all activities - both alternatives and habit slips with pagination
-
+// frontend/src/components/EntriesView.jsx
 import React from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CheckCircle, XCircle } from 'lucide-react';
 
 function EntriesView({ entries, allEntries, pagination, onPageChange }) {
   
@@ -11,6 +9,13 @@ function EntriesView({ entries, allEntries, pagination, onPageChange }) {
     return date.toLocaleDateString('en-US', { 
       month: 'short', 
       day: 'numeric',
+      year: 'numeric'
+    });
+  };
+
+  const formatTime = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleTimeString('en-US', {
       hour: '2-digit',
       minute: '2-digit'
     });
@@ -24,16 +29,14 @@ function EntriesView({ entries, allEntries, pagination, onPageChange }) {
     );
   }
 
-  // Use allEntries for summary stats (overall stats, not just current page)
   const allHabitSlips = allEntries.filter(e => e.entryType === 'did_habit');
   const allAlternatives = allEntries.filter(e => e.entryType === 'did_alternative');
   const allGoodEntries = allAlternatives.filter(e => e.classification === 'good');
 
   return (
     <div className="entries-view">
-      <h2>Activity Log</h2>
+      <h2 className="view-title">Activity Log</h2>
       
-      {/* Summary - Shows overall stats from all entries */}
       <div className="entries-summary">
         <div className="summary-card success">
           <span className="summary-count">{allGoodEntries.length}</span>
@@ -49,7 +52,6 @@ function EntriesView({ entries, allEntries, pagination, onPageChange }) {
         </div>
       </div>
 
-      {/* Current page entries */}
       <div className="entries-list">
         {entries.map(entry => (
           <div 
@@ -59,21 +61,26 @@ function EntriesView({ entries, allEntries, pagination, onPageChange }) {
             }`}
           >
             <div className="entry-header">
+              <div className="entry-icon">
+                {entry.entryType === 'did_habit' ? (
+                  <XCircle size={22} color="#f87171" />
+                ) : (
+                  <CheckCircle size={22} color="#4ade80" />
+                )}
+              </div>
               <div className="entry-info">
                 {entry.entryType === 'did_habit' ? (
                   <>
                     <h4>Did the habit: {entry.habitId?.name}</h4>
                     <p className="entry-meta">
-                      Slip tracked for learning
-                      {entry.timeOfDay && ` • ${entry.timeOfDay}`}
+                      Slip tracked for learning • {formatTime(entry.date)}
                     </p>
                   </>
                 ) : (
                   <>
                     <h4>{entry.activity}</h4>
                     <p className="entry-meta">
-                      Instead of: <strong>{entry.habitId?.name}</strong>
-                      {entry.timeOfDay && ` • ${entry.timeOfDay}`}
+                      Instead of: <strong>{entry.habitId?.name}</strong> • {formatTime(entry.date)}
                     </p>
                   </>
                 )}
@@ -89,7 +96,6 @@ function EntriesView({ entries, allEntries, pagination, onPageChange }) {
         ))}
       </div>
 
-      {/* Pagination Controls */}
       {pagination.totalPages > 1 && (
         <div className="pagination">
           <button 

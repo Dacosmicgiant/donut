@@ -40,7 +40,7 @@ function Register({ onSwitchToLogin }) {
     <div className="auth-page">
       <div className="auth-container">
         <div className="auth-header">
-          <h1>HabitShift</h1>
+          <h1>Donut</h1>
           <p>Create your account and start transforming habits</p>
         </div>
 

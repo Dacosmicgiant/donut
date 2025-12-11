@@ -1,8 +1,6 @@
-// frontend/src/components/AddHabit.js
-// Form to add a new bad habit to track
-
+// frontend/src/components/AddHabit.jsx
 import React, { useState } from 'react';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, X } from 'lucide-react';
 
 function AddHabit({ onAdd }) {
   const [name, setName] = useState('');
@@ -12,16 +10,13 @@ function AddHabit({ onAdd }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    // Don't submit if name is empty
     if (!name.trim()) return;
 
-    // Send data to parent component
     onAdd({
       name: name.trim(),
       description: description.trim()
     });
 
-    // Clear form
     setName('');
     setDescription('');
     setShowForm(false);
@@ -38,39 +33,56 @@ function AddHabit({ onAdd }) {
           Add Bad Habit to Avoid
         </button>
       ) : (
-        <form onSubmit={handleSubmit} className="habit-form">
-          <h3>Add a Habit to Avoid</h3>
-          
-          <input
-            type="text"
-            placeholder="e.g., Smoking, Scrolling social media, Eating junk food"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="input-field"
-            autoFocus
-          />
-
-          <textarea
-            placeholder="Why do you want to avoid this? (optional)"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="textarea-field"
-            rows="3"
-          />
-
-          <div className="form-actions">
-            <button type="submit" className="btn-primary">
-              Add Habit
-            </button>
+        <div className="habit-form">
+          <div className="habit-form-header">
+            <h3>Add a Habit to Avoid</h3>
             <button 
-              type="button" 
-              className="btn-secondary"
+              className="btn-icon"
               onClick={() => setShowForm(false)}
             >
-              Cancel
+              <X size={20} />
             </button>
           </div>
-        </form>
+          
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label className="form-label">Habit name</label>
+              <input
+                type="text"
+                placeholder="e.g., Smoking, Scrolling social media, Eating junk food"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="input-field"
+                autoFocus
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label">Why do you want to avoid this? (optional)</label>
+              <textarea
+                placeholder="Describe your motivation..."
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="textarea-field"
+                rows="3"
+              />
+            </div>
+
+            <div className="form-actions">
+              <button type="submit" className="btn-primary">
+                Add Habit
+              </button>
+              <button 
+                type="button" 
+                className="btn-secondary"
+                onClick={() => setShowForm(false)}
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
       )}
     </div>
   );

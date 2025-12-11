@@ -1,12 +1,9 @@
-// frontend/src/components/HabitList.js
-// Displays all the bad habits user is tracking
-
+// frontend/src/components/HabitList.jsx
 import React from 'react';
-import { Trash2, CheckCircle } from 'lucide-react';
+import { Trash2, CheckCircle, Flame } from 'lucide-react';
 
 function HabitList({ habits, onSelect, onDelete }) {
   
-  // If no habits yet
   if (habits.length === 0) {
     return (
       <div className="empty-state">
@@ -17,39 +14,40 @@ function HabitList({ habits, onSelect, onDelete }) {
 
   return (
     <div className="habit-list">
-      <h2>Habits I'm Avoiding</h2>
+      <h2 className="habit-list-title">Habits I'm Avoiding</h2>
       
       {habits.map(habit => (
-        <div key={habit._id} className="habit-card">
-          <div className="habit-header">
-            <h3>{habit.name}</h3>
-            <button 
-              className="btn-icon"
-              onClick={() => onDelete(habit._id)}
-              title="Archive this habit"
-            >
-              <Trash2 size={18} />
-            </button>
-          </div>
-
-          {habit.description && (
-            <p className="habit-description">{habit.description}</p>
-          )}
-
-          <div className="habit-stats">
-            <div className="stat">
-              <span className="stat-label">Streak:</span>
-              <span className="stat-value">{habit.streakDays} days</span>
+        <div key={habit._id} className="habit-item">
+          <div className="habit-main">
+            <div className="habit-content">
+              <h3 className="habit-name">{habit.name}</h3>
+              {habit.description && (
+                <p className="habit-description">{habit.description}</p>
+              )}
+            </div>
+            
+            <div className="habit-actions">
+              <div className="habit-streak">
+                <Flame size={16} />
+                <span>{habit.streakDays} days</span>
+              </div>
+              
+              <button 
+                className="btn-log"
+                onClick={() => onSelect(habit)}
+              >
+                <CheckCircle size={16} />
+                Log
+              </button>
+              
+              <button 
+                className="btn-delete"
+                onClick={() => onDelete(habit._id)}
+              >
+                <Trash2 size={16} />
+              </button>
             </div>
           </div>
-
-          <button 
-            className="btn-log-activity"
-            onClick={() => onSelect(habit)}
-          >
-            <CheckCircle size={18} />
-            Log What I Did Instead
-          </button>
         </div>
       ))}
     </div>

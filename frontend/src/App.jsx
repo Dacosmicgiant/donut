@@ -1,9 +1,6 @@
-// frontend/src/App.js
-// Main app component with authentication
-
+// frontend/src/App.jsx
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
-import './App.css';
 import { AuthContext, AuthProvider } from './context/AuthContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -11,26 +8,30 @@ import HabitList from './components/HabitList';
 import AddHabit from './components/AddHabit';
 import EntryForm from './components/EntryForm';
 import EntriesView from './components/EntriesView';
-import Stats from './components/Stats';
-import { LogOut } from 'lucide-react';
+import Calendar from './components/Calendar';
+import Analytics from './components/Analytics';
+import DateEntriesModal from './components/DateEntriesModal';
+import { LogOut, BarChart3, CalendarDays, List, Home } from 'lucide-react';
+import './App.css';
 
 const API_URL = 'http://localhost:5000/api';
 
 function MainApp() {
   const { user, loading, logout } = useContext(AuthContext);
   
-  // State management
   const [habits, setHabits] = useState([]);
   const [entries, setEntries] = useState([]);
   const [allEntries, setAllEntries] = useState([]);
   const [selectedHabit, setSelectedHabit] = useState(null);
-  const [view, setView] = useState('habits');
+  const [view, setView] = useState('home');
   const [authView, setAuthView] = useState('login');
   const [pagination, setPagination] = useState({
     currentPage: 1,
     totalPages: 1,
     totalEntries: 0
   });
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedDateEntries, setSelectedDateEntries] = useState([]);
 
   useEffect(() => {
     if (user) {
@@ -88,6 +89,7 @@ function MainApp() {
       setAllEntries([response.data, ...allEntries]);
       loadHabits();
       loadEntries(1);
+      loadAllEntriesForStats();
     } catch (error) {
       console.error('Error adding entry:', error);
     }
@@ -106,7 +108,16 @@ function MainApp() {
     loadEntries(newPage);
   };
 
-  // Show loading spinner
+  const handleDateSelect = (date, dayEntries) => {
+    setSelectedDate(date);
+    setSelectedDateEntries(dayEntries);
+  };
+
+  const closeModal = () => {
+    setSelectedDate(null);
+    setSelectedDateEntries([]);
+  };
+
   if (loading) {
     return (
       <div className="loading-screen">
@@ -116,7 +127,6 @@ function MainApp() {
     );
   }
 
-  // Show login/register if not authenticated
   if (!user) {
     if (authView === 'login') {
       return <Login onSwitchToRegister={() => setAuthView('register')} />;
@@ -124,61 +134,73 @@ function MainApp() {
     return <Register onSwitchToLogin={() => setAuthView('login')} />;
   }
 
-  // Main app (user is logged in)
   return (
-    <div className="App">
-      <header className="app-header">
-        <div>
-          <h1>HabitShift</h1>
-          <p className="tagline">Transform bad habits into good ones</p>
-        </div>
-        <div className="header-user">
-          <span className="user-name">Hi, {user.name}!</span>
-          <button onClick={logout} className="btn-logout">
-            <LogOut size={18} />
-            Logout
-          </button>
-        </div>
-      </header>
+    <div className="app">
+  <header className="header">
+    <div className="header-left">
+      <h1 className="app-title">Donut</h1>
+      <p className="app-subtitle">Transform habits, track progress</p>
+    </div>
+    <div className="header-right">
+      <span className="user-greeting">Hi, {user.name}!</span>
+      <button onClick={logout} className="logout-btn">
+        <LogOut size={18} />
+        <span className="logout-text">Logout</span>
+      </button>
+    </div>
+  </header>
 
-      <nav className="nav-tabs">
+      <nav className="navigation">
         <button 
-          className={view === 'habits' ? 'active' : ''}
-          onClick={() => setView('habits')}
+          className={`nav-btn ${view === 'home' ? 'active' : ''}`}
+          onClick={() => setView('home')}
         >
-          My Habits
+          <Home size={20} />
+          <span>Dashboard</span>
         </button>
         <button 
-          className={view === 'entries' ? 'active' : ''}
+          className={`nav-btn ${view === 'calendar' ? 'active' : ''}`}
+          onClick={() => setView('calendar')}
+        >
+          <CalendarDays size={20} />
+          <span>Calendar</span>
+        </button>
+        <button 
+          className={`nav-btn ${view === 'entries' ? 'active' : ''}`}
           onClick={() => setView('entries')}
         >
-          Activity Log
+          <List size={20} />
+          <span>Activity Log</span>
         </button>
         <button 
-          className={view === 'stats' ? 'active' : ''}
-          onClick={() => setView('stats')}
+          className={`nav-btn ${view === 'analytics' ? 'active' : ''}`}
+          onClick={() => setView('analytics')}
         >
-          Progress
+          <BarChart3 size={20} />
+          <span>Analytics</span>
         </button>
       </nav>
 
       <main className="main-content">
-        {view === 'habits' && (
-          <>
+        {view === 'home' && (
+          <div className="home-view">
             <AddHabit onAdd={addHabit} />
             <HabitList 
               habits={habits}
               onSelect={setSelectedHabit}
               onDelete={deleteHabit}
             />
-            {selectedHabit && (
-              <EntryForm 
-                habit={selectedHabit}
-                onSubmit={addEntry}
-                onClose={() => setSelectedHabit(null)}
-              />
-            )}
-          </>
+          </div>
+        )}
+
+        {view === 'calendar' && (
+          <div className="calendar-view">
+            <h2 className="view-title">Calendar View</h2>
+            <Calendar 
+              entries={allEntries}
+              onDateSelect={handleDateSelect}
+            />
+          </div>
         )}
 
         {view === 'entries' && (
@@ -190,15 +212,30 @@ function MainApp() {
           />
         )}
 
-        {view === 'stats' && (
-          <Stats habits={habits} entries={allEntries} />
+        {view === 'analytics' && (
+          <Analytics habits={habits} entries={allEntries} />
         )}
       </main>
+
+      {selectedHabit && (
+        <EntryForm 
+          habit={selectedHabit}
+          onSubmit={addEntry}
+          onClose={() => setSelectedHabit(null)}
+        />
+      )}
+
+      {selectedDate && (
+        <DateEntriesModal
+          date={selectedDate}
+          entries={selectedDateEntries}
+          onClose={closeModal}
+        />
+      )}
     </div>
   );
 }
 
-// Wrap with AuthProvider
 function App() {
   return (
     <AuthProvider>

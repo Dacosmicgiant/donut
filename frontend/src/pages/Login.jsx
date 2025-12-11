@@ -26,7 +26,7 @@ function Login({ onSwitchToRegister }) {
     <div className="auth-page">
       <div className="auth-container">
         <div className="auth-header">
-          <h1>HabitShift</h1>
+          <h1>Donut</h1>
           <p>Welcome back! Log in to continue your journey</p>
         </div>
 

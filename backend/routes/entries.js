@@ -1,15 +1,11 @@
 // backend/routes/entries.js
-// These handle all the daily activity logs - now with authentication
-
 const express = require('express');
 const router = express.Router();
 const Entry = require('../models/Entry');
 const auth = require('../middleware/auth');
 
-// All routes are protected
 router.use(auth);
 
-// GET all entries for logged-in user with pagination
 router.get('/', async (req, res) => {
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 10;
@@ -31,7 +27,6 @@ router.get('/', async (req, res) => {
   });
 });
 
-// GET entries for a specific habit
 router.get('/habit/:habitId', async (req, res) => {
   const entries = await Entry.find({ 
     habitId: req.params.habitId,
@@ -40,7 +35,6 @@ router.get('/habit/:habitId', async (req, res) => {
   res.json(entries);
 });
 
-// GET entries by classification
 router.get('/classification/:type', async (req, res) => {
   const entries = await Entry.find({ 
     classification: req.params.type,
@@ -51,8 +45,16 @@ router.get('/classification/:type', async (req, res) => {
   res.json(entries);
 });
 
-// POST create a new entry
 router.post('/', async (req, res) => {
+  // Create entry with current timestamp but preserve the time user selected
+  const entryDate = new Date();
+  
+  // If time is provided in HH:MM format, set it on the date
+  if (req.body.timeOfDay && req.body.timeOfDay.includes(':')) {
+    const [hours, minutes] = req.body.timeOfDay.split(':');
+    entryDate.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+  }
+  
   const newEntry = new Entry({
     userId: req.userId,
     habitId: req.body.habitId,
@@ -60,12 +62,13 @@ router.post('/', async (req, res) => {
     activity: req.body.activity,
     classification: req.body.classification,
     notes: req.body.notes,
-    timeOfDay: req.body.timeOfDay
+    timeOfDay: req.body.timeOfDay,
+    date: entryDate
   });
   
   const savedEntry = await newEntry.save();
   
-  // Update habit streak based on entry type
+  // Update habit streak
   const Habit = require('../models/Habit');
   const habit = await Habit.findById(req.body.habitId);
   
@@ -73,7 +76,6 @@ router.post('/', async (req, res) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     
-    // Get the most recent entry before this one for this habit
     const previousEntry = await Entry.findOne({
       habitId: req.body.habitId,
       userId: req.userId,
@@ -81,42 +83,36 @@ router.post('/', async (req, res) => {
     }).sort({ date: -1 });
     
     if (req.body.entryType === 'did_alternative') {
-      // Success - increase streak
-      const entryDate = new Date(savedEntry.date);
-      entryDate.setHours(0, 0, 0, 0);
+      const entryDateOnly = new Date(savedEntry.date);
+      entryDateOnly.setHours(0, 0, 0, 0);
       
       if (previousEntry) {
         const previousDate = new Date(previousEntry.date);
         previousDate.setHours(0, 0, 0, 0);
         
-        const daysDiff = Math.floor((entryDate - previousDate) / (1000 * 60 * 60 * 24));
+        const daysDiff = Math.floor((entryDateOnly - previousDate) / (1000 * 60 * 60 * 24));
         
         if (daysDiff === 0) {
-          // Same day, keep streak as is
+          // Same day, keep streak
         } else {
-          // Different day (whether consecutive or not), increase streak
           habit.streakDays += 1;
         }
       } else {
-        // First entry for this habit
         habit.streakDays = 1;
       }
     } else if (req.body.entryType === 'did_habit') {
-      // Slipped - reset streak to 0
       habit.streakDays = 0;
     }
     
     await habit.save();
   }
   
-  // Populate the habit info before sending back
   const populatedEntry = await Entry.findById(savedEntry._id)
     .populate('habitId');
   
   res.json(populatedEntry);
 });
 
-// PUT update an entry
 router.put('/:id', async (req, res) => {
   const updatedEntry = await Entry.findOneAndUpdate(
     { _id: req.params.id, userId: req.userId },
@@ -131,7 +127,6 @@ router.put('/:id', async (req, res) => {
   res.json(updatedEntry);
 });
 
-// DELETE an entry
 router.delete('/:id', async (req, res) => {
   const entry = await Entry.findOneAndDelete({
     _id: req.params.id,

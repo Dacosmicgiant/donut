@@ -15,7 +15,7 @@ app.use(express.json()); // Understand JSON data
 
 // MongoDB Connection
 // Replace 'your_mongodb_connection_string' with your actual MongoDB URI
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/habitshift';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/Donut';
 
 mongoose.connect(MONGODB_URI)
   .then(() => console.log('📦 Connected to MongoDB'))
@@ -33,7 +33,7 @@ app.use('/api/entries', entryRoutes);
 
 // Simple test route
 app.get('/', (req, res) => {
-  res.json({ message: 'Welcome to HabitShift API!' });
+  res.json({ message: 'Welcome to Donut API!' });
 });
 
 // Start the server
