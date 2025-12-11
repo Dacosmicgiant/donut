@@ -1,10 +1,10 @@
 // frontend/src/pages/Register.jsx
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
-import { UserPlus } from 'lucide-react';
+import { UserPlus, ArrowLeft } from 'lucide-react';
 import DonutIcon from '../components/DonutIcon';
 
-function Register({ onSwitchToLogin }) {
+function Register({ onSwitchToLogin, onBack }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -36,6 +36,13 @@ function Register({ onSwitchToLogin }) {
   return (
     <div className="auth-page">
       <div className="auth-container">
+        {onBack && (
+          <button onClick={onBack} className="auth-back-btn">
+            <ArrowLeft size={18} />
+            <span>Back</span>
+          </button>
+        )}
+        
         <div className="auth-header">
           <div className="auth-logo">
             <DonutIcon size={64} />

@@ -1,7 +1,8 @@
-// frontend/src/App.jsx - Updated for production
+// frontend/src/App.jsx - Updated with Landing Page
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext, AuthProvider } from './context/AuthContext';
+import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import HabitList from './components/HabitList';
@@ -15,7 +16,6 @@ import { LogOut, BarChart3, CalendarDays, List, Home } from 'lucide-react';
 import DonutIcon from './components/DonutIcon';
 import './App.css';
 
-// Use environment variable for API URL
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 function MainApp() {
@@ -26,7 +26,7 @@ function MainApp() {
   const [allEntries, setAllEntries] = useState([]);
   const [selectedHabit, setSelectedHabit] = useState(null);
   const [view, setView] = useState('home');
-  const [authView, setAuthView] = useState('login');
+  const [authView, setAuthView] = useState('landing'); // Default to landing
   const [pagination, setPagination] = useState({
     currentPage: 1,
     totalPages: 1,
@@ -78,7 +78,6 @@ function MainApp() {
       setError(null);
     } catch (error) {
       console.error('Error loading all entries:', error);
-      // Don't show error for stats, just log it
     }
   };
 
@@ -146,16 +145,35 @@ function MainApp() {
     );
   }
 
+  // Show auth views for unauthenticated users
   if (!user) {
-    if (authView === 'login') {
-      return <Login onSwitchToRegister={() => setAuthView('register')} />;
+    if (authView === 'landing') {
+      return (
+        <Landing 
+          onLogin={() => setAuthView('login')} 
+          onRegister={() => setAuthView('register')} 
+        />
+      );
     }
-    return <Register onSwitchToLogin={() => setAuthView('login')} />;
+    if (authView === 'login') {
+      return (
+        <Login 
+          onSwitchToRegister={() => setAuthView('register')}
+          onBack={() => setAuthView('landing')}
+        />
+      );
+    }
+    return (
+      <Register 
+        onSwitchToLogin={() => setAuthView('login')}
+        onBack={() => setAuthView('landing')}
+      />
+    );
   }
 
+  // Main app for authenticated users
   return (
     <div className="app">
-      {/* Error Banner */}
       {error && (
         <div className="error-banner" onClick={() => setError(null)}>
           <span>{error}</span>
@@ -164,23 +182,23 @@ function MainApp() {
       )}
 
       <header className="header">
-      <div className="header-left">
-        <div className="header-brand">
-          <DonutIcon size={40} />
-          <div>
-            <h1 className="app-title">Donut</h1>
-            <p className="app-subtitle">Transform habits, track progress</p>
+        <div className="header-left">
+          <div className="header-brand">
+            <DonutIcon size={40} />
+            <div>
+              <h1 className="app-title">Donut</h1>
+              <p className="app-subtitle">Transform habits, track progress</p>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="header-right">
-        <span className="user-greeting">Hi, {user.name}!</span>
-        <button onClick={logout} className="logout-btn">
-          <LogOut size={18} />
-          <span className="logout-text">Logout</span>
-        </button>
-      </div>
-    </header>
+        <div className="header-right">
+          <span className="user-greeting">Hi, {user.name}!</span>
+          <button onClick={logout} className="logout-btn">
+            <LogOut size={18} />
+            <span className="logout-text">Logout</span>
+          </button>
+        </div>
+      </header>
 
       <nav className="navigation">
         <button 
